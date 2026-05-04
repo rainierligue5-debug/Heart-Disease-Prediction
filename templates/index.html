@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Heart Disease Prediction</h1>
+    <p>Enter patient details below</p>
+
+    <form action="/predict" method="post">
+
+        <div class="grid">
+
+            <input type="number" name="age" placeholder="Age" min="1" max="120" required>
+
+            <select name="sex">
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+            </select>
+
+            <input type="number" name="cp" placeholder="Chest Pain (0-3)" min="0" max="3" required>
+
+            <input type="number" name="trestbps" placeholder="Blood Pressure" min="80" max="200" required>
+
+            <input type="number" name="chol" placeholder="Cholesterol" min="100" max="600" required>
+
+            <select name="fbs">
+                <option value="1">>120 mg/dl</option>
+                <option value="0">Normal</option>
+            </select>
+
+            <input type="number" name="restecg" placeholder="Rest ECG (0-2)" min="0" max="2" required>
+
+            <input type="number" name="thalach" placeholder="Max Heart Rate" min="60" max="220" required>
+
+            <select name="exang">
+                <option value="1">Exercise Induced Angina: Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <input type="number" step="any" name="oldpeak" placeholder="Oldpeak" min="0" max="10" required>
+
+            <input type="number" name="slope" placeholder="Slope (0-2)" min="0" max="2" required>
+
+            <input type="number" name="ca" placeholder="CA (0-4)" min="0" max="4" required>
+
+            <input type="number" name="thal" placeholder="Thal (1-3)" min="1" max="3" required>
+
+        </div>
+
+        <button type="submit">Predict Risk</button>
+
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
