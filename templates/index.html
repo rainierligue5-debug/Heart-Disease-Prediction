@@ -7,61 +7,119 @@
 
 <body>
 
-<div class="container">
+<div class="app-wrapper">
 
-    <h1>Heart Disease Prediction</h1>
-    <p>Enter patient details below</p>
+    <div class="header">
+        <h1>Heart Disease Prediction System</h1>
+        <p>AI-based clinical risk assessment tool</p>
+    </div>
 
-    <form action="/predict" method="post">
+    <div class="card">
 
-        <div class="grid">
+        <form action="/predict" method="post">
 
-            <input type="number" name="age" placeholder="Age" min="1" max="120" required>
+            <div class="grid">
 
-            <select name="sex">
-                <option value="1">Male</option>
-                <option value="0">Female</option>
-            </select>
+                <div class="field">
+                    <label>Age</label>
+                    <small>Patient age in years. Increasing age is associated with higher cardiovascular risk.</small>
+                    <input type="number" name="age" required>
+                </div>
 
-            <input type="number" name="cp" placeholder="Chest Pain (0-3)" min="0" max="3" required>
+                <div class="field">
+                    <label>Sex</label>
+                    <small>Biological sex of the patient (Male = 1, Female = 0).</small>
+                    <select name="sex">
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
 
-            <input type="number" name="trestbps" placeholder="Blood Pressure" min="80" max="200" required>
+                <div class="field">
+                    <label>Chest Pain Type</label>
+                    <small>Classification of chest pain severity (0–3 scale).</small>
+                    <input type="number" name="cp" min="0" max="3" required>
+                </div>
 
-            <input type="number" name="chol" placeholder="Cholesterol" min="100" max="600" required>
+                <div class="field">
+                    <label>Resting Blood Pressure</label>
+                    <small>Measured in mm Hg while at rest. Elevated values may indicate hypertension.</small>
+                    <input type="number" name="trestbps" required>
+                </div>
 
-            <select name="fbs">
-                <option value="1">>120 mg/dl</option>
-                <option value="0">Normal</option>
-            </select>
+                <div class="field">
+                    <label>Serum Cholesterol</label>
+                    <small>Cholesterol level in mg/dl. High values indicate lipid buildup in arteries.</small>
+                    <input type="number" name="chol" required>
+                </div>
 
-            <input type="number" name="restecg" placeholder="Rest ECG (0-2)" min="0" max="2" required>
+                <div class="field">
+                    <label>Fasting Blood Sugar</label>
+                    <small>Indicates whether fasting blood sugar is above 120 mg/dl.</small>
+                    <select name="fbs">
+                        <option value="1">Greater than 120 mg/dl</option>
+                        <option value="0">Normal</option>
+                    </select>
+                </div>
 
-            <input type="number" name="thalach" placeholder="Max Heart Rate" min="60" max="220" required>
+                <div class="field">
+                    <label>Resting Electrocardiographic Results</label>
+                    <small>Heart electrical activity measured at rest (0–2 scale).</small>
+                    <input type="number" name="restecg" min="0" max="2" required>
+                </div>
 
-            <select name="exang">
-                <option value="1">Exercise Induced Angina: Yes</option>
-                <option value="0">No</option>
-            </select>
+                <div class="field">
+                    <label>Maximum Heart Rate Achieved</label>
+                    <small>Highest heart rate recorded during physical activity.</small>
+                    <input type="number" name="thalach" required>
+                </div>
 
-            <input type="number" step="any" name="oldpeak" placeholder="Oldpeak" min="0" max="10" required>
+                <div class="field">
+                    <label>Exercise Induced Angina</label>
+                    <small>Presence of chest pain during exercise (1 = Yes, 0 = No).</small>
+                    <select name="exang">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
 
-            <input type="number" name="slope" placeholder="Slope (0-2)" min="0" max="2" required>
+                <div class="field">
+                    <label>ST Depression (Oldpeak)</label>
+                    <small>Indicator of stress-induced changes in heart function.</small>
+                    <input type="number" step="any" name="oldpeak" required>
+                </div>
 
-            <input type="number" name="ca" placeholder="CA (0-4)" min="0" max="4" required>
+                <div class="field">
+                    <label>Slope of Peak Exercise ST Segment</label>
+                    <small>Represents heart response during peak exercise (0–2 scale).</small>
+                    <input type="number" name="slope" min="0" max="2" required>
+                </div>
 
-            <input type="number" name="thal" placeholder="Thal (1-3)" min="1" max="3" required>
+                <div class="field">
+                    <label>Number of Major Vessels</label>
+                    <small>Number of major vessels colored by fluoroscopy (0–4).</small>
+                    <input type="number" name="ca" min="0" max="4" required>
+                </div>
 
-        </div>
+                <div class="field">
+                    <label>Thalassemia Result</label>
+                    <small>Blood disorder classification affecting oxygen delivery (1–3).</small>
+                    <input type="number" name="thal" min="1" max="3" required>
+                </div>
 
-        <button type="submit">Predict Risk</button>
+            </div>
 
-    </form>
+            <button type="submit">Analyze Risk</button>
 
-    {% if prediction_text %}
-        <div class="result">
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card">
             <h2>{{ prediction_text }}</h2>
         </div>
-    {% endif %}
+        {% endif %}
+
+    </div>
 
 </div>
 
